@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id" data-theme="night">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1730" />
+  <title>The Playcare Archive</title>
+  <script>
+    // pasang tema sebelum React dimuat supaya layar tidak berkedip
+    try {
+      var t = localStorage.getItem('playcare-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night');
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
